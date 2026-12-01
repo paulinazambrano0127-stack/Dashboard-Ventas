@@ -40,8 +40,8 @@ def pantalla_login():
             sesion = db.iniciar_sesion(st.session_state.cliente, email, password)
             st.session_state.usuario = sesion.user.email
             st.rerun()
-        except Exception:
-            st.error("Correo o contraseña incorrectos.")
+        except Exception as e:
+            st.error(f"No se pudo iniciar sesión: {e}")
 
 
 @st.cache_data(ttl=300, show_spinner="Cargando ventas…")
